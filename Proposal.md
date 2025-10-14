@@ -40,25 +40,25 @@ The following image is a residential refrigerator containing food items in vario
 
    * #### No condensation or frost on packaging during image capture.
 
-#### Section 1.2 Output
+## Section 1.2 Output
 
 <img width="754" height="754" alt="image" src="https://github.com/user-attachments/assets/5a598172-38d7-42d2-b57b-a540b11645d3" />
 
 In this scenario, a smartphone camera captures a live image of stored produce, and a trained deep learning model—typically a convolutional neural network (CNN) or transformer-based vision model such as YOLOv8 or DETR—processes the image to identify food items and assess their freshness. Bounding boxes are drawn around detected items (e.g., banana, lettuce, pepper, strawberry), each labeled with a confidence score representing the model’s certainty about the object type (e.g., “banana: 98.6%”) and an additional classification score indicating the likelihood of spoilage (e.g., “rotten: 53.4%” or “fresh: 61.8%”).
 
-## Section 2: Development Platform and Target AVD and Device
+# Section 2: Development Platform and Target AVD and Device
 
 The system targets Android API level 26 (Android 8.0) and is developed in Android Studio using OpenCV 4.9.0 for image processing and YOLOv11 for on-device spoiled-food detection. The application is tested on Pixel 6\.
 
-## Section 3: Algorithms
+# Section 3: Algorithms
 
 <img width="932" height="644" alt="image" src="https://github.com/user-attachments/assets/6fae5407-4870-4d48-bda2-3336e5b4e997" />
 
-#### 3.1 Overview
+## 3.1 Overview
 
 Our proposed algorithm has several stages. These include: (1) capturing frames from a smartphone camera, (2) detecting food items with a fast object detector, (3) estimation of a *fresh vs. spoiled* score for each detected item, (4) tracking objects across frames and smooths predictions, and (5) render bounding boxes with two labels per box: the item class with confidence (e.g., “banana: 98.6%”) and a freshness status with probability (e.g., “rotten: 53.4%”). The detector will be a mobile-friendly model (e.g., YOLOv8-nano) and the freshness head will be either a small classifier attached to the detector (multi-task) or a lightweight classifier running on the cropped detections. The app runs on-device using TensorFlow Lite or ONNX Runtime Mobile for low latency.
 
-#### 3.2 Frame Acquisition & Pre-Processing
+## 3.2 Frame Acquisition & Pre-Processing
 
 **Goal.** Stabilize inputs and normalize color so freshness cues (bruising, browning, mold) are consistent under refrigerator lighting.
 
@@ -68,7 +68,7 @@ Our proposed algorithm has several stages. These include: (1) capturing frames f
   Resize to the detector’s native input (e.g., 640×640 for YOLO family) and normalize.  
 * Convert a copy of the frame to HSV and/or Lab to compute auxiliary color features (used later for freshness heuristics and data augmentation). Implemented with OpenCV `cvtColor`. [OpenCV+1](https://docs.opencv.org/3.4/d8/d01/group__imgproc__color__conversions.html?utm_source=chatgpt.com)
 
-#### 3.3 Object Detection (Food Item Bounding Boxes)
+## 3.3 Object Detection (Food Item Bounding Boxes)
 
 **Option A — YOLOv8-nano/small.** A one-stage detector offering strong speed/accuracy trade-offs and easy export to TFLite/ONNX. Trained (or fine-tuned) on a custom “fridge foods” dataset with classes like banana, lettuce, strawberry, pepper, tomato, leftover-container, etc. [Ultralytics Docs+1](https://docs.ultralytics.com/models/yolov8/?utm_source=chatgpt.com)
 
@@ -80,7 +80,7 @@ Our proposed algorithm has several stages. These include: (1) capturing frames f
 * Metrics: mAP@.5:.95 for detection; per-class precision/recall.  
 * Export: to TFLite (via TF Hub/Model Maker or converter) or to ONNX and run with ONNX Runtime Mobile. [Google for Developers+1](https://developers.google.com/codelabs/tflite-object-detection-android?utm_source=chatgpt.com)
 
-#### 3.4 Freshness/Spoilage Estimation
+## 3.4 Freshness/Spoilage Estimation
 
 **Goal.** For each detection, estimate `P(fresh)` and `P(spoiled) = 1 − P(fresh)`; optionally add a continuous “freshness score.”
 
@@ -96,7 +96,7 @@ Our proposed algorithm has several stages. These include: (1) capturing frames f
 
 **Training data.** Curate images of the same item across freshness stages (fresh → overripe → spoiled), under varied lighting and shelf positions. Use class-balanced sampling and label smoothing to handle subjective boundaries.
 
-#### 3.5 Multi-Object Tracking & Temporal Smoothing
+## 3.5 Multi-Object Tracking & Temporal Smoothing
 
 **Why.** Frame-to-frame jitter makes the UI flicker. We associate boxes across frames to keep stable identities (ID1: banana, ID2: peppers …) and smooth freshness probabilities over short windows.
 
@@ -105,7 +105,7 @@ Our proposed algorithm has several stages. These include: (1) capturing frames f
 * **Tracker:** DeepSORT or ByteTrack on top of detector outputs. DeepSORT adds appearance embeddings; ByteTrack associates even low-score detections to improve stability.  
 * **Smoothing:** Exponential Moving Average on freshness scores per track; optional Kalman filtering on box positions. [arXiv+3arXiv+3GitHub+3](https://arxiv.org/abs/1703.07402?utm_source=chatgpt.com)
 
-#### 3.6 On-Device Inference & Optimization
+## 3.6 On-Device Inference & Optimization
 
 **Runtimes:**
 
@@ -117,7 +117,7 @@ Our proposed algorithm has several stages. These include: (1) capturing frames f
 * Post-training **quantization** (INT8/FP16) and operator fusions.  
 * Dynamic input batching \= 1; use smaller models (nano/tiny) for consistent 20–30 FPS on mid-range phones.
 
-#### 3.7 UI Rendering (Overlay)
+## 3.7 UI Rendering (Overlay)
 
 **Behavior.** For each tracked object, draw:
 
@@ -125,7 +125,7 @@ Our proposed algorithm has several stages. These include: (1) capturing frames f
 * **Second line:** `fresh <p>%` or `rotten <p>%` based on the higher class probability (e.g., `rotten 53.4%`).  
    Colors can be neutral to avoid bias; warning icons appear when `P(spoiled)` exceeds a threshold. The overlay is latency-aware (draw after NN returns), and labels are debounced using temporal smoothing.
 
-## Section 4: GUI Interface
+# Section 4: GUI Interface
 
 
 <p align="center">
