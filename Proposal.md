@@ -164,8 +164,88 @@ We store the data as JSON Lines (JSONL) in Google Cloud Storage for Vertex AI tr
 
 **Label tiers**
 
- 
+* 0.7 – 1.0 → Fresh 
+
+* 0.4 – 0.7 → Slightly Spoiled 
+
+* 0.0 – 0.4 → Spoiled
+
+We split data into train/validation/test (70/15/15) and ensure diversity across lighting, angle, and time conditions.
+
+**Launching Fine-Tuning with Vertex AI (Colab Example)**
+
+`# pip install google-cloud-aiplatform
+from google.cloud import aiplatform
+
+PROJECT_ID = "your-project"
+LOCATION = "us-central1"
+aiplatform.init(project=PROJECT_ID, location=LOCATION)
+
+base_model = "gemini-2.5-flash"
+training_data_uri = "gs://your-bucket/datasets/freshness_train.jsonl"
+validation_data_uri = "gs://your-bucket/datasets/freshness_valid.jsonl"
+
+tuned_model = aiplatform.TuningJob.run(
+    display_name="freshness-sft-gemini-25-flash",
+    source_model=base_model,
+    train_dataset=training_data_uri,
+    validation_dataset=validation_data_uri,
+)
+
+print("Tuned model:", tuned_model.resource_name)
+`
+
+After training, Vertex AI reports validation metrics and registers the model for deployment or API calls.
+
+**Second-Stage Inference with the Fine-Tuned Model**
+
+YOLO detects and crops objects. Each crop is sent to Gemini for structured freshness evaluation:
+
+`from google.cloud import aiplatform
+from vertexai.preview.generative_models import GenerativeModel
+
+model = GenerativeModel("projects/xxx/locations/us-central1/models/<tuned-model-id>")
+
+prompt = """You are a food freshness estimator.
+Given an image path and metadata, output JSON with:
+fresh_score(0–1), grade {Fresh|SlightlySpoiled|Spoiled}, rationale (<=30 words).
+Image: gs://your-bucket/crops/pepper_023.jpg
+ShotDate: 2025-10-15
+"""
+
+resp = model.generate_content(prompt)
+print(resp.candidates[0].content.parts[0].text)
+`
+
+**Evaluation Criteria**
+
+**Quantitative metrics**
+
+* MAE and RMSE for score accuracy (lower = better)
+
+* Accuracy and F1 after mapping scores to grade labels
+
+* Pearson/Spearman correlation with human labels
+
+* Variance across repeated runs (stability)
+
+* Subset tests for lighting and angle robustness
+
+**Qualitative metrics**
+
+* Consistent structured JSON output
+
+* Concise rationale explaining visible features (color, texture, spots)
+
+* Improved handling of borderline cases (e.g., slightly spoiled items)
+
+* Reduced code and dependency complexity vs. custom models
+
+**Expected Outcome**
+
+Fine-tuning Gemini yields higher-quality, more-consistent freshness predictions with less engineering effort. The approach demonstrates better alignment emphasis on accuracy and explainability.
 
 
+<img width="1209" height="680" alt="foodDetector" src="https://github.com/user-attachments/assets/c4e65f9c-322e-4620-a5bb-5ee645642f09" />
 
 
