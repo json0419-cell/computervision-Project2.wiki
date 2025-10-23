@@ -50,6 +50,10 @@ In this scenario, a smartphone camera captures a live image of stored produce, a
 
 The system targets Android API level 26 (Android 8.0) and is developed in Android Studio using OpenCV 4.9.0 for image processing and YOLOv11 for on-device spoiled-food detection. The application is tested on Pixel 6\.
 
+The project is developed using Android Studio (API Level 26) as the main platform, integrated with Google Cloud Services for AI processing.
+
+We use the Colab + API approach to make data analysis and system extension easier; essentially, it is still cloud-based training. This workflow allows scalable fine-tuning, efficient experimentation, and seamless communication between the mobile interface and the cloud backend.
+
 # Section 3: Algorithms
 
 <img width="932" height="644" alt="image" src="https://github.com/user-attachments/assets/6fae5407-4870-4d48-bda2-3336e5b4e997" />
