@@ -142,3 +142,17 @@ Our proposed algorithm has several stages. These include: (1) capturing frames f
 
 
 The user would be able to use their device’s camera or use an existing image to use for processing images of food. Once the user has given an image of the food, be it from their camera or static image, the application would provide the results, indicating which foods have been detected and their levels of freshness, providing insight on how long each piece of foodstuff will last or if it has already spoiled.
+
+# Section 5: Gemini Fine-Tuning
+
+**Why Gemini Fine-Tuning**
+
+* Lower engineering cost: Fine-tuning requires less code and avoids version/dependency issues, giving a smoother workflow and more-stable results.
+
+* Cloud training: We use a Colab + Vertex AI API pipeline for convenient cloud-based fine-tuning and evaluation.
+
+* Second-stage inference with Gemini: YOLO handles object detection; cropped images and metadata are then sent to the fine-tuned Gemini model for regression-style freshness scoring and reasoning.
+
+
+
+
