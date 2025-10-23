@@ -208,21 +208,25 @@ After training, Vertex AI reports validation metrics and registers the model for
 
 YOLO detects and crops objects. Each crop is sent to Gemini for structured freshness evaluation:
 
-`from google.cloud import aiplatform
+```python
+from google.cloud import aiplatform
 from vertexai.preview.generative_models import GenerativeModel
 
-model = GenerativeModel("projects/xxx/locations/us-central1/models/<tuned-model-id>")
+model = GenerativeModel("projects/xxx/locations/us-central1/models/")
 
-prompt = """You are a food freshness estimator.
+prompt = """
+You are a food freshness estimator. 
 Given an image path and metadata, output JSON with:
 fresh_score(0–1), grade {Fresh|SlightlySpoiled|Spoiled}, rationale (<=30 words).
+
 Image: gs://your-bucket/crops/pepper_023.jpg
 ShotDate: 2025-10-15
 """
 
 resp = model.generate_content(prompt)
 print(resp.candidates[0].content.parts[0].text)
-`
+
+```
 
 **Evaluation Criteria**
 
