@@ -174,7 +174,9 @@ We split data into train/validation/test (70/15/15) and ensure diversity across 
 
 **Launching Fine-Tuning with Vertex AI (Colab Example)**
 
-`# pip install google-cloud-aiplatform
+
+```python
+# pip install google-cloud-aiplatform
 from google.cloud import aiplatform
 
 PROJECT_ID = "your-project"
@@ -193,7 +195,9 @@ tuned_model = aiplatform.TuningJob.run(
 )
 
 print("Tuned model:", tuned_model.resource_name)
-`
+
+```
+
 
 After training, Vertex AI reports validation metrics and registers the model for deployment or API calls.
 
