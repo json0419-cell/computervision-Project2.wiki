@@ -153,6 +153,19 @@ The user would be able to use their device’s camera or use an existing image t
 
 * Second-stage inference with Gemini: YOLO handles object detection; cropped images and metadata are then sent to the fine-tuned Gemini model for regression-style freshness scoring and reasoning.
 
+**Dataset Preparation**
+
+Each sample pairs an image with a continuous freshness score (0–1) and a short explanation.
+We store the data as JSON Lines (JSONL) in Google Cloud Storage for Vertex AI training.
+
+`{"input_text": "Given the image of a lettuce (gs://bucket/crops/lettuce_001.jpg), output JSON with fields: fresh_score (0-1), grade {Fresh|SlightlySpoiled|Spoiled}, rationale (short).",
+ "output_text": "{\"fresh_score\":0.93,\"grade\":\"Fresh\",\"rationale\":\"Leaves crisp, color vibrant, no dark spots; purchase 2 days ago.\"}"}
+`
+
+**Label tiers**
+
+ 
+
 
 
 
