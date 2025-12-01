@@ -71,15 +71,9 @@ The main logic is under ```app```. The ```res``` folder contains all the android
     - ```IRCameraResultActivity.kt``` Displays classification/detection results from the IR camera.
     - ```RobotPickerActivity.kt``` UI flow for selecting a robot or camera source.
     - ```RosBridgeClient.kt``` WebSocket ROS bridge client enabling communication with ROS topics/services.
-    - ```RosCameraActivity.kt``` Activity that streams IR camera data via ROS and displays frames.
-  - ```ml``` Machine learning utilities and inference components.
-    - ```FreshnessClassifier.kt``` Runs a model that predicts food freshness levels from images.
-    - ```YoloDetector.kt``` Performs object detection using a YOLO-based TFLite model.
-  - ```tracking``` Modules for tracking detected objects between frames.
-    - ```BoxTracker.kt``` Tracks bounding boxes across frames to maintain consistent object identities.
+    - ```RosCameraActivity.kt``` Activity that streams IR camera data via ROS and displays frames,receive the image from both cameras and post images to our backend.
   - ```ui``` UI-related views and activities not tied to camera internals.
     - ```OverlayView.kt``` Custom view that draws overlay graphics above camera or result content.
-    - ```ResultActivity.kt``` Displays final processed results, images, and model outputs to the user.
   - ```util``` General-purpose utility classes shared across modules.
     - ```Types.kt``` Contains common data classes and type definitions used throughout the app.
   - ```LocalCameraActivity.kt``` Code for the local camera part of the app, running on an android device. 
