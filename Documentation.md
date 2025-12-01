@@ -100,28 +100,54 @@ The main logic is under ```app```. The ```res``` folder contains all the android
 - ```local.properties``` Local machine–specific Android SDK path configuration.
 - ```settings.gradle.kts``` Gradle settings script that declares included modules.
 
-# Section 3 Testing:
+# Section 3 Testing
 Screenshots of you running the various stages of the program as detailed here:
 
-    section 3.1: starting application -
+## Section 3.1: Starting Application
+When the application boots, it asks the user to select a camera. This section will detail the local camera flow.
 
+## Section 3.2: Different Interfaces and Results of the Application
+ 
+<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/choosecamera.png" width=250/>
 
-    FIGURE HERE
-    screenshot 3.1a= showing icon and resulting starting GUI
+Choosing the local camera will trigger the camera view. A dotted square is provided to help the user frame the subject correctly. 
+ 
+<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/bananas.png" width=250/>
 
-     
+## Section 3.2a: Screenshot of Active Image in your Application
 
-    section 3.2: use step 1
+When a picture is taken, a loading screen appears as the http endpoint is sent the image and awaits the response. 
 
-      You will have sections showing you using different interfaces and results of the application.
-    FIGURE HERE
-    screenshot 3.2a = screen shot of active image in your application
+<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/analyzingbananas.png" width=250/>
 
-    FIGURE HERE
-    screenshot 3.2b = screen shot showing the results of application running on this image(s)
+## Section 3.2b: Screenshot Showing the Results of Application Running on this Image(s)
 
+The results page shows the captured image, annotated with bounding boxes. The boxes display a confidence score at the top and a freshness rating (0-10) at the bottom. A list of captured items is also displayed. Clicking Back To Camera returns the user to the camera view, and Refresh Results will send the image back to the http endpoint, in case something doesn't look right or the connection didn't work. 
 
-    Section 4 Comments
-    Optional any comments you have regarding your code (necessary if you code is not working, you need to tell me in detail what the problem is or what is missing)
+<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/bananaresults.png" width=250/>
 
-    Section 5 YOUTUBE URL - URL to YouTube video: and it must go over a LIVE demonstration of the program working and describe what is working, what is not working, and how well it works (accuracy --e.g. 2/10 times, never, 9/10 times whatever)
+Items which are less ripe will have lower freshness ratings. 
+
+<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/lessripebananas.png" width=250/>
+
+<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/overriperipebananas.png" width=250/>
+
+It's possible to scan many items at once, which is useful when scanning a refrigerator or other more crowded location. 
+
+<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/scanningmanyitems.png" width=250/>
+
+Items which are rotten or overripe are detected. 
+
+<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/overripeitem.png" width=250/>
+
+Fresh items are detected as well. 
+
+<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/freshlemon.png" width=250/>
+
+# Section 4 Comments
+   
+At this moment, nothing is broken or not functioning. 
+
+# Section 5 Youtube URL
+
+A live demonstration of the program working and describe what is working, what is not working, and how well it works (accuracy --e.g. 2/10 times, never, 9/10 times whatever)
