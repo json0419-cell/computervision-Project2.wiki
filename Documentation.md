@@ -52,6 +52,10 @@ You should now be able to set the build target to “app” and select the targe
 
 # Section 2 Code Description
 A section describing how code is structured and the state of how it works. Give a description for each filename listed.
+
+## High Level: 
+The main logic is under ```app```. The ```res``` folder contains all the android UI markup and is auto-generated. The kotlin code under ```app``` controls the interaction between the UI, camera(s), and remote models. The ```camera``` folder is for the camera on the android device and the ```ircamera``` folder has the logic for the remote camera. ```ResultActivity``` is the resulting view which shows detected items and their freshness calculation. 
+
 - ```app``` Android application module containing the MobileFoodFreshness app code, resources, and manifest.
   - ```camera``` Main folder for local on-device camera interactions.
     - ```CameraFragment.kt``` Handles camera preview lifecycle, frame capture, and related UI logic.
@@ -94,45 +98,6 @@ A section describing how code is structured and the state of how it works. Give 
 - ```gradlew.bat``` Batch script for invoking the Gradle wrapper on Windows.
 - ```local.properties``` Local machine–specific Android SDK path configuration.
 - ```settings.gradle.kts``` Gradle settings script that declares included modules.
-
-
-app Android application module containing the MobileFoodFreshness app code, resources, and manifest, integrating CameraX, TFLite, and OpenCV for food-freshness detection.
-
-gradle Gradle build system support files for the project.
-
-wrapper Contains Gradle wrapper configuration so the project can be built with a fixed Gradle version.
-
-.idea Android Studio/IntelliJ project metadata (code style, settings, and module configuration).
-
-.gitignore Defines which files and directories should be excluded from version control.
-
-README.md Main documentation for the MobileFoodFreshness app, explaining project setup, dependencies, and run instructions.
-
-build.gradle.kts Root Gradle build script that configures project-level settings and the app module.
-
-fig1.png Image asset used in the README to illustrate early setup or UI elements.
-
-fig2.png Image asset used in the README for step-by-step project configuration visuals.
-
-fig3.png Image asset showing additional instructions or UI screens.
-
-fig4.png Image asset showing another step of the Android Studio setup or run process.
-
-fig5.png Image asset likely showing the app running or demonstrating camera workflow.
-
-fig6.png Image asset used to display logs, OpenCV loading, or detection results.
-
-fig7.png Image asset showing a final UI screen or confirmation that the app is running successfully.
-
-gradle.properties Configuration file for JVM and Gradle performance settings.
-
-gradlew Shell script used to run the Gradle wrapper on Unix-based systems.
-
-gradlew.bat Batch script used to run the Gradle wrapper on Windows.
-
-local.properties Machine-specific file defining the local Android SDK path for builds.
-
-settings.gradle.kts Declares project modules (such as app) and configures Gradle’s module structure.
 
 # Section 3 Testing:
 Screenshots of you running the various stages of the program as detailed here:
