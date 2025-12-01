@@ -53,9 +53,10 @@ You should now be able to set the build target to “app” and select the targe
 # Section 2 Code Description
 A section describing how code is structured and the state of how it works. Give a description for each filename listed.
 
-## High Level: 
+## High Level Details
 The main logic is under ```app```. The ```res``` folder contains all the android UI markup and is auto-generated. The kotlin code under ```app``` controls the interaction between the UI, camera(s), and remote models. The ```camera``` folder is for the camera on the android device and the ```ircamera``` folder has the logic for the remote camera. ```ResultActivity``` is the resulting view which shows detected items and their freshness calculation. 
 
+## Explanation of files 
 - ```app``` Android application module containing the MobileFoodFreshness app code, resources, and manifest.
   - ```camera``` Main folder for local on-device camera interactions.
     - ```CameraFragment.kt``` Handles camera preview lifecycle, frame capture, and related UI logic.
