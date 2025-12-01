@@ -1,4 +1,4 @@
-# Section 1 Execution Instructions:
+# Section 1: Execution Instructions
 
 TODO:
 screenshot 1.1 = screen shot of your files uploaded to Project 1 turn in folder on canvas
@@ -50,7 +50,7 @@ You should now be able to set the build target to “app” and select the targe
 
 (screenshot 1.4 = running the application - show screenshot of it running. If I must do something beyond simply hitting the "run" button, you need to give screenshots and step by step instructions.)
 
-# Section 2 Code Description
+# Section 2: Code Description
 A section describing how code is structured and the state of how it works. Give a description for each filename listed.
 
 ## High Level Details
@@ -100,7 +100,7 @@ The main logic is under ```app```. The ```res``` folder contains all the android
 - ```local.properties``` Local machine–specific Android SDK path configuration.
 - ```settings.gradle.kts``` Gradle settings script that declares included modules.
 
-# Section 3 Testing
+# Section 3: Testing
 Screenshots of you running the various stages of the program as detailed here:
 
 ## Section 3.1: Starting Application
@@ -144,10 +144,10 @@ Fresh items are detected as well.
 
 <img src="https://github.com/json0419-cell/computervision-Project2/blob/main/freshlemon.png" width=350/>
 
-# Section 4 Comments
+# Section 4: Comments
    
 At this moment, nothing is broken or not functioning. 
 
-# Section 5 Youtube URL
+# Section 5: Youtube URL
 
 A live demonstration of the program working and describe what is working, what is not working, and how well it works (accuracy --e.g. 2/10 times, never, 9/10 times whatever)
