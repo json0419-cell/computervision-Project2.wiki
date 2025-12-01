@@ -7,29 +7,29 @@ screenshot 1.1 = screen shot of your files uploaded to Project 1 turn in folder 
 
 Go to the repo and select Download Zip.
 
-<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/fig1.png" style="width: 50%; height: 50%"/>
+<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/fig1.png" width=350/>
 
 ## Step 2: Unzip the file
 
 Unzip with your unarchiver of choice into a folder of the same name. This can be in a “temp” directory or anywhere else. In these instructions, I have placed the folder in “Downloads”.
 
-<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/fig2.png" style="width: 50%; height: 50%"/>
+<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/fig2.png" width=350/>
 
 ## Step 3: Check directory structure. 
 
 The resulting directory structure looks like this:
 
-<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/fig3.png" style="width: 50%; height: 50%"/>
+<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/fig3.png" width=350/>
 
-(screenshot 1.2 = directory view of "temp" directory you unzipped file to showing the unziped files and directory structures.)
+(screenshot 1.2 = directory view of "temp" directory you unzipped file to showing the unzipped files and directory structures.)
 
 ## Step 4: Open the project
 
 In Android Studio, open the project, selecting the unzipped folder.
 
-<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/fig4.png" style="width: 50%; height: 50%"/>
-<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/fig5.png" style="width: 50%; height: 50%"/>
-<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/fig7.png" style="width: 50%; height: 50%"/>
+<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/fig4.png" width=350/>
+<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/fig5.png" width=350/>
+<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/fig7.png" width=350/>
 (screenshot 1.3 = Android Studio running where you have opened up project file in "temp" directory.)
 
 ## Step 5: Edit local.properties to point to the Android SDK on your computer. 
@@ -46,7 +46,7 @@ sdk.dir=C\:\\Users\\brans\\AppData\\Local\\Android\\Sdk
 
 You should now be able to set the build target to “app” and select the target you wish, either an emulator or local device. Clicking the green run button in Android Studio will launch the app. (Note you may also need to sync gradle in order to build dependencies.) 
 
-<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/fig6.png" style="width: 50%; height: 50%"/>
+<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/fig6.png" width=350/>
 
 (screenshot 1.4 = running the application - show screenshot of it running. If I must do something beyond simply hitting the "run" button, you need to give screenshots and step by step instructions.)
 
