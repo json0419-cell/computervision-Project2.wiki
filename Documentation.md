@@ -27,11 +27,11 @@ The resulting directory structure looks like this:
 
 In Android Studio, open the project, selecting the unzipped folder.
 
-<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/fig4.png" width=450/>
+<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/fig4.png" width=650/>
 
-<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/fig5.png" width=450/>
+<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/fig5.png" width=650/>
 
-<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/fig7.png" width=450/>
+<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/fig7.png" width=650/>
 
 (screenshot 1.3 = Android Studio running where you have opened up project file in "temp" directory.)
 
