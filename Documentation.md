@@ -9,6 +9,9 @@ Go to the repo and select Download Zip.
 
 <img src="https://github.com/json0419-cell/computervision-Project2/blob/main/fig1.png" width=350/>
 
+
+Or get our apk through this link: [monilefoodfreshness](https://drive.google.com/file/d/1he3cHnL_2YyO6auMzRnETbt8Rh6BUUQF/view?usp=drive_link)
+
 ## Step 2: Unzip the file
 
 Unzip with your unarchiver of choice into a folder of the same name. This can be in a “temp” directory or anywhere else. In these instructions, I have placed the folder in “Downloads”.
