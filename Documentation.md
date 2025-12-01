@@ -28,8 +28,11 @@ The resulting directory structure looks like this:
 In Android Studio, open the project, selecting the unzipped folder.
 
 <img src="https://github.com/json0419-cell/computervision-Project2/blob/main/fig4.png" width=350/>
+
 <img src="https://github.com/json0419-cell/computervision-Project2/blob/main/fig5.png" width=350/>
+
 <img src="https://github.com/json0419-cell/computervision-Project2/blob/main/fig7.png" width=350/>
+
 (screenshot 1.3 = Android Studio running where you have opened up project file in "temp" directory.)
 
 ## Step 5: Edit local.properties to point to the Android SDK on your computer. 
