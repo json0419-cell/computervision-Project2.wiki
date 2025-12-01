@@ -53,21 +53,27 @@ You should now be able to set the build target to “app” and select the targe
 # Section 2 Code Description
 A section describing how code is structured and the state of how it works. Give a description for each filename listed.
 - ```app``` Android application module containing the MobileFoodFreshness app code, resources, and manifest.
-
-  - ```camera``` Main folder for camera interactions. 
-    - ```CameraFragment.kt``` Misc code and logic for the local camera flow. 
-    - ```DottedSquareView.kt``` Draws a dotted square on the local camera to make it easier for the user to understand what will be captured.
-  - ```ircamera```
-    - ```ApiClient.kt```
-    - ```BoundingBoxImageView.kt```
-    - ```IRCameraResultActivity.kt```
-    - ```RobotPickerActivity.kt```
-    - ```RosBridgeClient.kt```
-    - ```RosCameraActivity.kt```
-  - ```ml```
-  - ```tracking```
-  - ```ui```
-  - ```util```
+  - ```camera``` Main folder for local on-device camera interactions.
+    - ```CameraFragment.kt``` Handles camera preview lifecycle, frame capture, and related UI logic.
+    - ```DottedSquareView.kt``` Draws a dotted square overlay to guide users on the capture region.
+  - ```ircamera``` Folder for remote IR (infrared) camera communication and UI flows.
+    - ```ApiClient.kt``` Manages HTTP/WebSocket communication with the remote IR camera backend.
+    - ```BoundingBoxImageView.kt``` ImageView subclass that renders detection bounding boxes over IR images.
+    - ```FoodAdapter.kt``` Recycler adapter that lists food detection results or selectable items.
+    - ```IRCameraResultActivity.kt``` Displays classification/detection results from the IR camera.
+    - ```RobotPickerActivity.kt``` UI flow for selecting a robot or camera source.
+    - ```RosBridgeClient.kt``` WebSocket ROS bridge client enabling communication with ROS topics/services.
+    - ```RosCameraActivity.kt``` Activity that streams IR camera data via ROS and displays frames.
+  - ```ml``` Machine learning utilities and inference components.
+    - ```FreshnessClassifier.kt``` Runs a model that predicts food freshness levels from images.
+    - ```YoloDetector.kt``` Performs object detection using a YOLO-based TFLite model.
+  - ```tracking``` Modules for tracking detected objects between frames.
+    - ```BoxTracker.kt``` Tracks bounding boxes across frames to maintain consistent object identities.
+  - ```ui``` UI-related views and activities not tied to camera internals.
+    - ```OverlayView.kt``` Custom view that draws overlay graphics above camera or result content.
+    - ```ResultActivity.kt``` Displays final processed results, images, and model outputs to the user.
+  - ```util``` General-purpose utility classes shared across modules.
+    - ```Types.kt``` Contains common data classes and type definitions used throughout the app.
   - ```LocalCameraActivity.kt``` Code for the local camera part of the app, running on an android device. 
   - ```MainActivity.kt``` Code for the remote IR camera part of the app, capturing images from an external camera.
 - ```gradle``` Gradle build system support files for the project.
