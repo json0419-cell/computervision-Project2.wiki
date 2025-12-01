@@ -1,5 +1,4 @@
-
-Section 1 Execution Instructions:
+# Section 1 Execution Instructions:
 
 TODO:
 screenshot 1.1 = screen shot of your files uploaded to Project 1 turn in folder on canvas
@@ -51,12 +50,32 @@ You should now be able to set the build target to “app” and select the targe
 
 (screenshot 1.4 = running the application - show screenshot of it running. If I must do something beyond simply hitting the "run" button, you need to give screenshots and step by step instructions.)
 
-     
-    Section 2 Code Descpription
-     A describing how code is structured and the state of how it works. Give a describption for each filename listed.
+# Section 2 Code Description
+A section describing how code is structured and the state of how it works. Give a description for each filename listed.
 
-    Section 3 Testing:
-     here you give screen shots of you running the various stages of the program as detailed here:
+- ```camera``` Main folder for camera interactions. 
+  - ```CameraFragment.kt``` Misc code and logic for the local camera flow. 
+  - ```DottedSquareView.kt``` Draws a dotted square on the local camera to make it easier for the user to understand what will be captured.
+- ```ircamera```
+  - ```ApiClient.kt```
+  - ```BoundingBoxImageView.kt```
+  - ```IRCameraResultActivity.kt```
+  - ```RobotPickerActivity.kt```
+  - ```RosBridgeClient.kt```
+  - ```RosCameraActivity.kt```
+- ```ml```
+
+- ```tracking```
+
+- ```ui```
+
+- ```util```
+
+- ```LocalCameraActivity.kt``` Code for the local camera part of the app, running on an android device. 
+- ```MainActivity.kt``` Code for the remote IR camera part of the app, capturing images from an external camera.
+
+# Section 3 Testing:
+Screenshots of you running the various stages of the program as detailed here:
 
     section 3.1: starting application -
 
