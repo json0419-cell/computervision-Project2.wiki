@@ -108,41 +108,41 @@ When the application boots, it asks the user to select a camera. This section wi
 
 ## Section 3.2: Different Interfaces and Results of the Application
  
-<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/choosecamera.png" width=250/>
+<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/choosecamera.png" width=350/>
 
 Choosing the local camera will trigger the camera view. A dotted square is provided to help the user frame the subject correctly. 
  
-<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/bananas.png" width=250/>
+<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/bananas.png" width=350/>
 
 ## Section 3.2a: Screenshot of Active Image in your Application
 
 When a picture is taken, a loading screen appears as the http endpoint is sent the image and awaits the response. 
 
-<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/analyzingbananas.png" width=250/>
+<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/analyzingbananas.png" width=350/>
 
 ## Section 3.2b: Screenshot Showing the Results of Application Running on this Image(s)
 
 The results page shows the captured image, annotated with bounding boxes. The boxes display a confidence score at the top and a freshness rating (0-10) at the bottom. A list of captured items is also displayed. Clicking Back To Camera returns the user to the camera view, and Refresh Results will send the image back to the http endpoint, in case something doesn't look right or the connection didn't work. 
 
-<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/bananaresults.png" width=250/>
+<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/bananaresults.png" width=350/>
 
 Items which are less ripe will have lower freshness ratings. 
 
-<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/lessripebananas.png" width=250/>
+<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/lessripebananas.png" width=350/>
 
-<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/overriperipebananas.png" width=250/>
+<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/overripebananas.png" width=350/>
 
 It's possible to scan many items at once, which is useful when scanning a refrigerator or other more crowded location. 
 
-<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/scanningmanyitems.png" width=250/>
+<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/scanningmanyitems.png" width=350/>
 
 Items which are rotten or overripe are detected. 
 
-<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/overripeitem.png" width=250/>
+<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/overripeitem.png" width=350/>
 
 Fresh items are detected as well. 
 
-<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/freshlemon.png" width=250/>
+<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/freshlemon.png" width=350/>
 
 # Section 4 Comments
    
