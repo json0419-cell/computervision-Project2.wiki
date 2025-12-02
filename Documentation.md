@@ -144,10 +144,43 @@ Fresh items are detected as well.
 
 <img src="https://github.com/json0419-cell/computervision-Project2/blob/main/freshlemon.png" width=350/>
 
+The following are additional images which we used to test the app. These contain more complicated scenarios, such as the inside of a refrigerator, comparison images with fruits of the same type in various decay, and fruit which is contained in packaging or other occluded situations. 
+
+Detecting fruit through shiny packaging can be a challenge: 
+
+<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/grapesthroughpackage.png" width=350/>
+
+Bounding box collision is another challenge: 
+
+<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/carrots.png" width=350/>
+
+Detecting rotten fruit gets tougher as the fruit decays - all fruit begins to look the same in the later stages of decay. 
+
+<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/tomatoes.png" width=350/>
+
+Multiple fruits in the same scene when they are overlapping can create unique situations. 
+
+<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/multipleonchair.png" width=350/>
+
+Taking images of crowded, dirty, and dimly-lit refrigerators is a tough challenge for the model. Here are some examples where the model got some things right, and some things wrong. 
+
+<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/complexfridge.png" width=350/>
+
+<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/complexfridge2.png" width=350/>
+
 # Section 4: Comments
    
-At this moment, nothing is broken or not functioning. 
+There are a number of bugs and edge cases that the program and model does not deal with well. 
+
+## Bounding Box Collision
+There are some cases where bounding boxes will overlap. This is a quirk of Gemini and how the bounding box system works. For the backend, first, we detect all items in the image. Some bounding boxes may overlap. For all overlapping bounding boxes, we first mask the one with higher confidence and try to find another acceptable box for the lower confidence overlap. If no bounding box is found, then we try to find another one for the higher confidence. If still no, then keep them overlay. Sometimes, during the search for another box, an exact overlap is selected. This typically happens when multiple fruits in a scene are very similar and overlap. 
+
+## Labels and Names 
+When multiple fruits in a scene have identical names, there is a bug where their freshness ratings can appear identical. This is because the freshness array in the json response returned by the image does not respect the overall ordinal of the items in all other parts of the array. This could be fixed by ensuring the items are in the same order in the json, or by adding an id or by assigning the items unique names. 
+
+## Wrong Results
+As is the major challenge in this problem space, lighting and packaging are serious challenges and can cause wrong results to appear. This is the subject of much research. 
 
 # Section 5: Youtube URL
 
-A live demonstration of the program working and describe what is working, what is not working, and how well it works (accuracy --e.g. 2/10 times, never, 9/10 times whatever)
+A live demonstration of the program working and describe what is working, what is not working, and how well it works (accuracy --e.g. 2/10 times, never, 9/10 times whatever): [CS 663 Group 1 Project 2 Demo - Fruit and Produce Freshness Estimation](https://www.youtube.com/watch?v=3cf5Mg0Rd5I)
