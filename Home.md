@@ -13,4 +13,4 @@ https://github.com/jwilson98/computervision-Project2-TrainingCode
 https://github.com/json0419-cell/computervision-Project2
 
 
-**### **Use the menu on the right to navigate to the project documentation.****
+**Use the menu on the right to navigate to the project documentation.**
