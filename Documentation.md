@@ -62,6 +62,30 @@ A section describing how code is structured and the state of how it works. Give 
 ## High Level Details
 The main logic is under ```app```. The ```res``` folder contains all the android UI markup and is auto-generated. The kotlin code under ```app``` controls the interaction between the UI, camera(s), and remote models. The ```camera``` folder is for the camera on the android device and the ```ircamera``` folder has the logic for the remote camera. ```ResultActivity``` is the resulting view which shows detected items and their freshness calculation. 
 
+### App Flow Overview
+  - Launch
+    - `MainActivity` starts when the app opens.
+    - User chooses between:
+      - Local Camera Path → `LocalCameraActivity`
+      - IR / Robot Camera Path → `RobotPickerActivity` → `RosCameraActivity`
+  - Local Camera Path
+    - `LocalCameraActivity` hosts `CameraFragment` (CameraX preview and image analysis).
+    - Camera frames are sent to ML code in the `ml/` package.
+    - ML returns detected foods, bounding boxes, and freshness estimates.
+    - Code in the `tracking/` package smooths detections across frames.
+    - `OverlayView` draws bounding boxes, labels, and freshness information on top of the preview.
+    - When the user finishes or confirms, the app navigates to `LocalCameraResultActivity` to show final results.
+  - IR / Robot Camera Path
+    - `RobotPickerActivity` lets the user select or configure an IR camera source.
+    - `RosCameraActivity` connects to ROS via `RosBridgeClient` (rosbridge WebSocket).
+    - IR camera frames are received from ROS topics.
+    - Frames are analyzed either locally or via a backend using `ApiClient`.
+    - The IR feed is displayed to the user.
+    - After processing, the app navigates to `IRCameraResultActivity`, which:
+      - Shows the IR image using `BoundingBoxImageView`.
+      - Displays a list of detected foods using `FoodAdapter`.
+      - Shows freshness / confidence information for each item.
+
 ## Explanation of files 
 - ```app``` Android application module containing the MobileFoodFreshness app code, resources, and manifest.
   - ```camera``` Main folder for local on-device camera interactions.
