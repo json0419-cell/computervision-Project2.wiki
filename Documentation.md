@@ -183,23 +183,35 @@ The results page shows the captured image, annotated with bounding boxes. The bo
 
 <img src="https://github.com/json0419-cell/computervision-Project2/blob/main/bananaresults.png" width=350/>
 
+(```Test Image 1```) 
+
 Items which are less ripe will have lower freshness ratings. 
 
 <img src="https://github.com/json0419-cell/computervision-Project2/blob/main/lessripebananas.png" width=350/>
 
+(```Test Image 2```) 
+
 <img src="https://github.com/json0419-cell/computervision-Project2/blob/main/overripebananas.png" width=350/>
+
+(```Test Image 3```) 
 
 It's possible to scan many items at once, which is useful when scanning a refrigerator or other more crowded location. 
 
 <img src="https://github.com/json0419-cell/computervision-Project2/blob/main/scanningmanyitems.png" width=350/>
 
+(```Test Image 4```) 
+
 Items which are rotten or overripe are detected. 
 
 <img src="https://github.com/json0419-cell/computervision-Project2/blob/main/overripeitem.png" width=350/>
 
+(```Test Image 5```) 
+
 Fresh items are detected as well. 
 
 <img src="https://github.com/json0419-cell/computervision-Project2/blob/main/freshlemon.png" width=350/>
+
+(```Test Image 6```) 
 
 The following are additional images which we used to test the app. These contain more complicated scenarios, such as the inside of a refrigerator, comparison images with fruits of the same type in various decay, and fruit which is contained in packaging or other occluded situations. 
 
@@ -207,23 +219,35 @@ Detecting fruit through shiny packaging can be a challenge:
 
 <img src="https://github.com/json0419-cell/computervision-Project2/blob/main/grapesthroughpackage.png" width=350/>
 
+(```Test Image 7```) 
+
 Bounding box collision is another challenge: 
 
 <img src="https://github.com/json0419-cell/computervision-Project2/blob/main/carrots.png" width=350/>
+
+(```Test Image 8```) 
 
 Detecting rotten fruit gets tougher as the fruit decays - all fruit begins to look the same in the later stages of decay. 
 
 <img src="https://github.com/json0419-cell/computervision-Project2/blob/main/tomatoes.png" width=350/>
 
+(```Test Image 9```) 
+
 Multiple fruits in the same scene when they are overlapping can create unique situations. 
 
 <img src="https://github.com/json0419-cell/computervision-Project2/blob/main/multipleonchair.png" width=350/>
+
+(```Test Image 10```) 
 
 Taking images of crowded, dirty, and dimly-lit refrigerators is a tough challenge for the model. Here are some examples where the model got some things right, and some things wrong. 
 
 <img src="https://github.com/json0419-cell/computervision-Project2/blob/main/complexfridge.png" width=350/>
 
+(```Test Image 11```) 
+
 <img src="https://github.com/json0419-cell/computervision-Project2/blob/main/complexfridge2.png" width=350/>
+
+(```Test Image 12```) 
 
 # Section 4: Comments
    
