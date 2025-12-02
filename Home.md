@@ -7,6 +7,10 @@
 
 https://github.com/jwilson98/computervision-Project2-TrainingCode
 
+* * 📌 Training Code Documentation Page (Required in Assignment)
+
+https://github.com/jwilson98/computervision-Project2-TrainingCode/wiki/Documentation
+
 ### * 📌 Android Application Repository (B)
 
 
