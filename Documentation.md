@@ -124,6 +124,39 @@ The main logic is under ```app```. The ```res``` folder contains all the android
 - ```local.properties``` Local machine–specific Android SDK path configuration.
 - ```settings.gradle.kts``` Gradle settings script that declares included modules.
 
+### Current State of How Things Work
+  - What Works
+    - Local camera path:
+      - CameraX preview via `CameraFragment`.
+      - TFLite inference for detection and freshness estimation (code in `ml/`).
+      - Overlay rendering via `OverlayView`.
+      - Navigation to `LocalCameraResultActivity` for final results.
+    - IR / robot camera path:
+      - ROS connection and messaging via `RosBridgeClient`.
+      - Real-time IR camera feed in `RosCameraActivity`.
+      - Result display using `IRCameraResultActivity`, `BoundingBoxImageView`, and `FoodAdapter`.
+    - Overall structure:
+      - Separate packages for camera handling, ML, tracking, UI, and networking / ROS.
+      - Project builds and runs when Android SDK paths are set correctly.
+  - Hardware / Setup Dependencies
+    - ROS / robot configuration:
+      - IP addresses and ports.
+      - ROS topic names.
+      - rosbridge server running and reachable.
+    - Any backend or IR-specific endpoints used by `ApiClient`.
+    - IR-camera features only work when the expected lab or hardware setup is available.
+  - Areas That Are Likely Minimal Or Not Fully Polished
+    - Error handling:
+      - Camera failures and permission issues.
+      - ROS / network disconnects.
+      - Missing or malformed inference results.
+    - User experience:
+      - Limited feedback for errors or connectivity problems.
+      - Simple flows around granting permissions.
+    - Architecture:
+      - Most logic is Activity / Fragment based (typical of course projects).
+      - Not heavily modularized or unit-tested.
+
 # Section 3: Testing
 Screenshots of you running the various stages of the program as detailed here:
 
