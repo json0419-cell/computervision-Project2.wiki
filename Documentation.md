@@ -163,9 +163,10 @@ Screenshots of you running the various stages of the program as detailed here:
 ## Section 3.1: Starting Application
 When the application boots, it asks the user to select a camera. This section will detail the local camera flow.
 
-## Section 3.2: Different Interfaces and Results of the Application
- 
+### Section 3.1a
 <img src="https://github.com/json0419-cell/computervision-Project2/blob/main/choosecamera.png" width=350/>
+
+## Section 3.2: Different Interfaces and Results of the Application
 
 Choosing the local camera will trigger the camera view. A dotted square is provided to help the user frame the subject correctly. 
  
