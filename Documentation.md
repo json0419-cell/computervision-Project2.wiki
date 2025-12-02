@@ -269,4 +269,8 @@ As is the major challenge in this problem space, lighting and packaging are seri
 
 # Section 5: Youtube URL
 
-A live demonstration of the program working and describe what is working, what is not working, and how well it works (accuracy --e.g. 2/10 times, never, 9/10 times whatever): [CS 663 Group 1 Project 2 Demo - Fruit and Produce Freshness Estimation](https://www.youtube.com/watch?v=3cf5Mg0Rd5I)
+A live demonstration of the program working and describe what is working, what is not working, and how well it works (accuracy --e.g. 2/10 times, never, 9/10 times whatever): 
+
+- [CS 663 Group 1 Project 2 Demo - Fruit and Produce Freshness Estimation](https://www.youtube.com/watch?v=3cf5Mg0Rd5I)
+
+- [Remote IR Camera Demo](https://youtube.com/shorts/E53AyIxkRPQ?si=EcTsUiXEF4mTC6hJ)
