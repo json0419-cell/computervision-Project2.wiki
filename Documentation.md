@@ -255,10 +255,14 @@ Taking images of crowded, dirty, and dimly-lit refrigerators is a tough challeng
 There are a number of bugs and edge cases that the program and model does not deal with well. 
 
 ## Bounding Box Collision
-There are some cases where bounding boxes will overlap. This is a quirk of Gemini and how the bounding box system works. For the backend, first, we detect all items in the image. Some bounding boxes may overlap. For all overlapping bounding boxes, we first mask the one with higher confidence and try to find another acceptable box for the lower confidence overlap. If no bounding box is found, then we try to find another one for the higher confidence. If still no, then keep them overlay. Sometimes, during the search for another box, an exact overlap is selected. This typically happens when multiple fruits in a scene are very similar and overlap. 
+There are some cases where bounding boxes will overlap. This is a quirk of Gemini and how the bounding box system works. For the backend, first, we detect all items in the image. Some bounding boxes may overlap. For all overlapping bounding boxes, we first mask the one with higher confidence and try to find another acceptable box for the lower confidence overlap. If no bounding box is found, then we try to find another one for the higher confidence. If still no, then keep them overlay. Sometimes, during the search for another box, an exact overlap is selected. This typically happens when multiple fruits in a scene are very similar and overlap. This is only an issue with the bounding boxes - the actual freshness determination is unaffected. 
+
+<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/boundingboxcollision.png" width=350/>
 
 ## Labels and Names 
-When multiple fruits in a scene have identical names, there is a bug where their freshness ratings can appear identical. This is because the freshness array in the json response returned by the image does not respect the overall ordinal of the items in all other parts of the array. This could be fixed by ensuring the items are in the same order in the json, or by adding an id or by assigning the items unique names. 
+When multiple fruits in a scene have identical names, there is a bug where their freshness ratings can appear identical. This is because the freshness array in the json response returned by the image does not respect the overall ordinal of the items in all other parts of the array. This could be fixed by ensuring the items are in the same order in the json, or by adding an id or by assigning the items unique names. This is only an issue with how the boxes are displayed, and the list will have accurate data returned from the model. 
+
+<img src="https://github.com/json0419-cell/computervision-Project2/blob/main/orangemixup.png" width=350/>
 
 ## Wrong Results
 As is the major challenge in this problem space, lighting and packaging are serious challenges and can cause wrong results to appear. This is the subject of much research. 
