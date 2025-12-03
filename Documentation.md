@@ -260,7 +260,7 @@ There are some cases where bounding boxes will overlap. This is a quirk of Gemin
 <img src="https://github.com/json0419-cell/computervision-Project2/blob/main/boundingboxcollision.png" width=350/>
 
 ## Labels and Names 
-When multiple fruits in a scene have identical names, there is a bug where their freshness ratings can appear identical. This is because the freshness array in the json response returned by the image does not respect the overall ordinal of the items in all other parts of the array. This could be fixed by ensuring the items are in the same order in the json, or by adding an id or by assigning the items unique names. This is only an issue with how the boxes are displayed, and the list will have accurate data returned from the model. 
+When multiple fruits in a scene have identical names, there is a bug where their freshness ratings can appear identical. This is because the freshness array in the json response returned by the image does not respect the overall ordinal of the items in all other parts of the array. This could be fixed by ensuring the items are in the same order in the json, or by adding an id or by assigning the items unique names. This is only an issue with how the boxes are displayed, and the list will have accurate data returned from the model. This can also previously cause the freshness ratings to swap even when the names are not identical (the issue, illustrated below, is fixed now.) 
 
 <img src="https://github.com/json0419-cell/computervision-Project2/blob/main/orangemixup.png" width=350/>
 
