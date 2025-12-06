@@ -1,16 +1,16 @@
 # Section 1: Execution Instructions
 
-TODO:
-screenshot 1.1 = screen shot of your files uploaded to Project 1 turn in folder on canvas
-
 ## Step 1: Download and unzip
 
-Go to the repo and select Download Zip.
+Go to the repo and select [Download Zip](https://github.com/json0419-cell/computervision-Project2/archive/refs/heads/main.zip).
 
 <img src="https://github.com/json0419-cell/computervision-Project2/blob/main/fig1.png" width=350/>
 
-
 Or get our apk through this link: [monilefoodfreshness](https://drive.google.com/file/d/1woNwDc1fEUlE3t-PN80KemUIoJoi2xxo/view?usp=drive_link)
+
+<img width="218" height="21" alt="Screenshot 2025-12-05 at 7 15 17 PM" src="https://github.com/user-attachments/assets/1541018e-bab2-45b1-8ecb-abe919d62480" />
+
+(Screenshot 1.1)
 
 ## Step 2: Unzip the file
 
